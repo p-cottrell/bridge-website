@@ -1,119 +1,201 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Pinyon+Script&family=Inter:wght@400;500&display=swap");
+
 /* =======================================
-   80s Wrestling Aesthetic Footer
+   FOOTER BASE
    ======================================= */
 
 .footer {
-  background: linear-gradient(180deg, var(--bg) 0%, #0a0a0a 100%);
-  color: var(--fg);
-  font-family: "Orbitron", sans-serif;
-  text-align: center;
-  padding: 2.5rem 1.5rem 2rem;
-  border-top: 2px solid var(--accent-a);
-  box-shadow: 0 -4px 30px rgba(255, 68, 163, 0.3),
-              0 0 15px rgba(0, 231, 255, 0.2);
   position: relative;
+  width: 100%;
+  background: #000000;
+  color: #ffffff;
+
+  text-align: center;
   overflow: hidden;
-}
 
-/* ----- Glow strip background ----- */
-.footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -50%;
-  width: 200%;
-  height: 3px;
-  background: linear-gradient(90deg, var(--accent-a), var(--hover), var(--accent-b));
-  filter: blur(1px);
-  animation: scanline 4s linear infinite;
-}
-
-@keyframes scanline {
-  0% { transform: translateX(-50%); opacity: 0.7; }
-  50% { transform: translateX(50%); opacity: 1; }
-  100% { transform: translateX(150%); opacity: 0.7; }
+  padding: 75px 20px 20px;
+  box-sizing: border-box;
 }
 
 /* =======================================
-   NAV LINKS
+   FOOTER CONTENT
    ======================================= */
-.footer-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 3rem;
-  margin-bottom: 1.5rem;
-  font-size: clamp(1rem, 3vw, 1.25rem);
-  text-transform: uppercase;
-  letter-spacing: 2px;
+
+.footer-content {
+  max-width: 500px;
+  margin: 0 auto;
 }
 
-.footer-nav a {
-  color: var(--fg);
-  text-decoration: none;
-  position: relative;
-  transition: all 0.3s ease;
+/* =======================================
+   HEADING
+   ======================================= */
+
+.footer-heading {
+  font-family: "Times New Roman", Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+
+  color: #ffffff;
+
+  margin: 0 0 8px;
+  line-height: 1.2;
 }
 
-.footer-nav a:hover {
-  color: var(--hover);
-  text-shadow: 0 0 10px var(--hover), 0 0 20px var(--hover);
-  transform: scale(1.05);
-}
+/* =======================================
+   DESCRIPTION
+   ======================================= */
 
+.footer-description {
+  font-family: Arial, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+
+  max-width: 430px;
+  margin: 0 auto;
+}
 
 /* =======================================
    SOCIAL ICONS
    ======================================= */
+
 .footer-social {
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  gap: 2rem;
-  margin-bottom: 1.25rem;
-  font-size: clamp(1.5rem, 5vw, 2rem);
+  align-items: center;
+
+  gap: 10px;
+  margin-top: 20px;
 }
 
 .footer-social a {
-  color: var(--fg);
-  transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+  width: 30px;
+  height: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+  background: #111111;
+
+  color: rgba(255, 255, 255, 0.65);
+
+  font-size: 12px;
+  text-decoration: none;
+
+  transition: background 0.3s ease,
+              color 0.3s ease,
+              transform 0.3s ease;
 }
 
 .footer-social a:hover {
-  color: var(--accent-b);
-  transform: rotate(-5deg) scale(1.3);
-  text-shadow: 0 0 10px var(--accent-b), 0 0 20px var(--accent-b), 0 0 40px var(--accent-b);
+  background: #252525;
+  color: #ffffff;
+  transform: translateY(-3px);
 }
 
 /* =======================================
-   COPYRIGHT LINE
+   LARGE ARTIST NAME
    ======================================= */
+
+.footer-artist {
+  width: 100%;
+  margin-top: 65px;
+}
+
+.footer-artist h1 {
+    align-self: center;
+  margin: 0;
+  font-family: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2.75rem, 7.2vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  text-transform: none;
+  color: #fff;
+}
+
+/* =======================================
+   COPYRIGHT
+   ======================================= */
+
 .footer-copy {
-  font-size: 0.9rem;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.7);
-  text-shadow: 0 0 5px var(--accent-a);
+  font-family: Arial, sans-serif;
+  font-size: 0.65rem;
+
+  color: rgba(255, 255, 255, 0.4);
+
+  margin-top: 35px;
+  letter-spacing: 0.5px;
 }
 
 /* =======================================
-   RESPONSIVE
+   TABLET
    ======================================= */
+
 @media (max-width: 768px) {
+
   .footer {
-    padding: 2rem 1rem 1.5rem;
+    padding: 65px 15px 20px;
   }
 
-  .footer-nav {
-    gap: 1.5rem;
+  .footer-artist {
+    margin-top: 55px;
+  }
+
+  .footer-artist h1 {
+    font-size: clamp(2rem, 9.5vw, 4.5rem);
+  }
+
+}
+
+/* =======================================
+   MOBILE
+   ======================================= */
+
+@media (max-width: 480px) {
+
+  .footer {
+    padding: 55px 12px 20px;
+  }
+
+  .footer-heading {
+    font-size: 1.5rem;
+  }
+
+  .footer-description {
+    font-size: 0.75rem;
+    max-width: 340px;
   }
 
   .footer-social {
-    gap: 1.5rem;
+    margin-top: 18px;
+    gap: 9px;
+  }
+
+  .footer-social a {
+    width: 29px;
+    height: 29px;
+  }
+
+  .footer-artist {
+    margin-top: 55px;
+  }
+
+  .footer-artist h1 {
+    font-size: clamp(1.65rem, 8.5vw, 2.5rem);
+    letter-spacing: -0.045em;
   }
 
   .footer-copy {
-    font-size: 0.75rem;
-    letter-spacing: 0.5px;
+    font-size: 0.6rem;
+    margin-top: 25px;
   }
+
 }

@@ -1,0 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Pinyon+Script&family=Inter:wght@400;500&display=swap");
+
+/* =======================================
+   HERO CONTAINER
+   ======================================= */
+
+.hero {
+  /* Space kept clear at the bottom for your nav links (in the header file),
+     plus the 50px the About panel overlaps. Raise or lower to move the tagline. */
+  --hero-bottom-space: 134px;
+
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+/* =======================================
+   REACT PARALLAX CONTENT WRAPPER
+   ======================================= */
+
+.hero .react-parallax-content {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+}
+
+/* Soft shade so white text stays readable on any photo */
+.hero .react-parallax-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.2) 40%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
+
+/* =======================================
+   HERO CONTENT
+   Name sits in the middle, intro at the bottom
+   ======================================= */
+
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+
+  padding: 0 5% var(--hero-bottom-space);
+  text-align: center;
+  color: #fff;
+}
+
+/* =======================================
+   ARTIST NAME
+   ======================================= */
+
+.hero .hero-title {
+  align-self: center;
+  margin: 0;
+  padding-top: 12svh; /* sits just below centre, over the subject */
+
+  font-family: "Bodoni Moda", "Didot", "Times New Roman", serif;
+  font-optical-sizing: auto;
+  font-size: clamp(2.75rem, 7.2vw, 8rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-wrap: balance;
+  text-transform: none;
+  color: #fff;
+}
+
+/* =======================================
+   TAGLINE + DESCRIPTION
+   ======================================= */
+
+.hero .hero-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 520px;
+}
+
+.hero .hero-tagline {
+  display: inline-block;
+  max-width: none;
+  margin: 0;
+  padding: 0 1rem 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+
+  font-family: "Pinyon Script", cursive;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  line-height: 1.2;
+  text-align: center;
+  color: #fff;
+}
+
+.hero .hero-description {
+  max-width: 44ch;
+  margin: 10px auto 0;
+
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: clamp(0.85rem, 1vw, 1rem);
+  line-height: 1.4;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* =======================================
+   ENTRANCE (one gentle reveal on load)
+   ======================================= */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-title,
+  .hero .hero-intro {
+    animation: hero-rise 0.9s ease-out both;
+  }
+
+  .hero .hero-intro {
+    animation-delay: 0.25s;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================================
+   TABLET
+   ======================================= */
+
+@media (max-width: 768px) {
+  .hero {
+    --hero-bottom-space: 122px;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(2.5rem, 11vw, 4.5rem);
+  }
+}
+
+/* =======================================
+   MOBILE
+   ======================================= */
+
+@media (max-width: 480px) {
+  .hero .hero-content {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .hero .hero-title {
+    font-size: clamp(2.25rem, 12vw, 3.25rem);
+  }
+}

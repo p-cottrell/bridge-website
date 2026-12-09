@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { Squash as Hamburger } from "hamburger-react";
 import "./header.css";
@@ -5,61 +6,66 @@ import "./header.css";
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
+  const menuItems = [
+    { label: "Home", id: "top" },
+    { label: "About", id: "about" },
+    { label: "Music", id: "music" },
+    { label: "Concerts", id: "concerts" },
+    { label: "Contact", id: "contact" },
+  ];
+
   const handleScroll = (id) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-      setIsOpen(false); // close menu after clicking
+    if (id === "top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+      }
     }
+
+    setIsOpen(false);
   };
 
   return (
     <header className={`header ${isOpen ? "open" : ""}`}>
-      <div className="title-wrapper">
-        <h1
-          onClick={() =>
-            window.scrollTo({ top: 0, behavior: "smooth" })
-          }
-          className="title"
-        >
-          9 Foot Super Soldier
-        </h1>
-      </div>
 
-      {/* Desktop Menu */}
+      {/* Desktop Navigation */}
       <nav className="menu desktop">
         <ul>
-          <li>
-            <button onClick={() => handleScroll("section1")}>Music</button>
-          </li>
-          <li>
-            <button onClick={() => handleScroll("section2")}>Shows</button>
-          </li>
-          <li>
-            <button onClick={() => handleScroll("section3")}>contact</button>
-          </li>
+          {menuItems.map((item) => (
+            <li key={item.id}>
+              <button onClick={() => handleScroll(item.id)}>
+                {item.label}
+              </button>
+            </li>
+          ))}
         </ul>
       </nav>
 
-      {/* Hamburger (mobile only) */}
+      {/* Mobile Hamburger */}
       <div className="hamburger-wrap">
-        <Hamburger toggled={isOpen} toggle={setIsOpen} size={22} />
+        <Hamburger
+          toggled={isOpen}
+          toggle={setIsOpen}
+          size={22}
+          color="#ffffff"
+        />
       </div>
 
-      {/* Mobile Overlay Menu */}
+      {/* Mobile Navigation */}
       <nav className={`menu-overlay ${isOpen ? "show" : ""}`}>
         <ul>
-          <li>
-            <button onClick={() => handleScroll("section1")}>Music</button>
-          </li>
-          <li>
-            <button onClick={() => handleScroll("section2")}>Shows</button>
-          </li>
-          <li>
-            <button onClick={() => handleScroll("section3")}>Contact</button>
-          </li>
+          {menuItems.map((item) => (
+            <li key={item.id}>
+              <button onClick={() => handleScroll(item.id)}>
+                {item.label}
+              </button>
+            </li>
+          ))}
         </ul>
       </nav>
+
     </header>
   );
 }
