@@ -16,7 +16,7 @@ const Hero = () => (
     }}
   >
     <div className="hero-content">
-      <h1 className="hero-title">Bridgette Hutchinson</h1>
+      <h1 className="hero-title">Bridget Hutchinson</h1>
 
       <div className="hero-intro">
         <p className="hero-tagline">Music that meets you in the room.</p>

@@ -13,7 +13,6 @@ import "./home.css";
 import "aos/dist/aos.css";
 
 export const Home = () => {
-  // Initialise AOS once on mount, not on every render
   useEffect(() => {
     AOS.init();
   }, []);
