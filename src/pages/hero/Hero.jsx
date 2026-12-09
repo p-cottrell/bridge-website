@@ -8,7 +8,7 @@ const Hero = () => (
   <Parallax
     className="hero"
     bgImage={piano}
-    bgImageAlt="Bridgette Hutchinson playing piano"
+    bgImageAlt="Bridget Hutchinson playing piano"
     strength={300}
     bgImageStyle={{
       objectFit: "cover",

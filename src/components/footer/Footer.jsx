@@ -24,7 +24,7 @@ const Footer = () => {
 
         <p className="footer-description">
           New songs, live moments, and everything happening next.
-          Follow Bridgette's journey and find the music wherever you are.
+          Follow Bridget's journey and find the music wherever you are.
         </p>
 
         {/* Social Media */}
@@ -52,12 +52,12 @@ const Footer = () => {
 
       {/* Large Artist Name */}
       <div className="footer-artist">
-        <h1>Bridgette Hutchinson</h1>
+        <h1>Bridget Hutchinson</h1>
       </div>
 
       {/* Copyright */}
       <div className="footer-copy">
-        © {year} Bridgette Hutchinson. All Rights Reserved.
+        © {year} Bridget Hutchinson. All Rights Reserved.
       </div>
 
     </footer>
