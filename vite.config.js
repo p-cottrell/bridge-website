@@ -4,13 +4,13 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
-  base: '/',
+  base: '/bridge-website/',
   resolve: {
     alias: {
     },
   },
   server: {
-    host: true, 
+    host: true,
     port: 3000,
     strictPort: false,
   },
