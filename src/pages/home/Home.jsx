@@ -1,6 +1,6 @@
 // Home.jsx
 import React, { useEffect } from "react";
-import Hero from "../../components/hero/Hero";
+import Hero from "../hero/Hero";
 
 import Music from "../music/Music";
 import Footer from "../../components/footer/Footer";
