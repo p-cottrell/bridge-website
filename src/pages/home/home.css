@@ -23,9 +23,7 @@ html {
     scroll-margin-top: var(--header-ph);
   }
 
-  .section-header {
-    font-size: 20vw !important;
-  }
+
 }
 
 /* =======================================
